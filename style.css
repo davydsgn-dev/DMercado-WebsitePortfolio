@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,opsz@100..900,6..144&display=swap');
 
 :root {
-  --bg-dark: #191919;
+  --bg-dark: #000000;   /* pure black background */
   --lime: #b4e336;
   --white: #ffffff;
   --muted: #a9a9a9;
@@ -1277,16 +1277,6 @@ html.js .hero__heading:not(.is-split) {
   transition: background 0.35s ease, border-color 0.35s ease;
 }
 
-/* Default glow — the radial highlight is always on now */
-.certificate-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 30% 20%, rgba(180, 227, 54, 0.14), transparent 60%);
-  opacity: 1;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
 
 /* On hover — filled solid lime, glow fades out */
 .certificate-card:hover {
@@ -1294,9 +1284,6 @@ html.js .hero__heading:not(.is-split) {
   border-color: var(--lime);
 }
 
-.certificate-card:hover::before {
-  opacity: 0;
-}
 
 .certificate-card__label {
   position: relative;

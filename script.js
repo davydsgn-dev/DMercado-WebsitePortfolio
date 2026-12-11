@@ -759,8 +759,11 @@ function revealOnScroll(section, items) {
   function check() {
     queued = false;
     const line = window.innerHeight * 0.88;
+    // at the very bottom of the page, reveal whatever is left (on short phone
+    // screens the last footer line can never scroll up past the line)
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     pending = pending.filter((el) => {
-      if (el.getBoundingClientRect().top < line) {
+      if (atBottom || el.getBoundingClientRect().top < line) {
         reveal(el);
         return false;
       }
