@@ -124,6 +124,7 @@ html, body {
 }
 
 .status-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -132,15 +133,36 @@ html, body {
   animation: statusPulse 1.6s ease-in-out infinite;
 }
 
+/* the ring that grows out of the dot: done with scale + opacity (cheap for the
+   phone to draw) instead of an animated box-shadow, which repaints every frame */
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--lime);
+  opacity: 0;
+  animation: statusRing 1.6s ease-out infinite;
+}
+
 @keyframes statusPulse {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 0 0 rgba(180, 227, 54, 0.55);
-  }
-  50% {
-    opacity: 0.25;
-    box-shadow: 0 0 0 6px rgba(180, 227, 54, 0);
-  }
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
+@keyframes statusRing {
+  0%   { opacity: 0.55; transform: scale(1); }
+  50%  { opacity: 0;    transform: scale(2.5); }
+  100% { opacity: 0;    transform: scale(2.5); }
+}
+
+/* looping animations pause while scrolled out of view (script.js: pauseOffscreen) */
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen::after,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
 }
 
 /* ---------- Heading & copy ---------- */
@@ -1049,14 +1071,28 @@ html.js .hero__heading:not(.is-split) {
   border-radius: 0;   /* square corners */
   overflow: hidden;
   margin-top: 8px;
-  background:
-    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accent) 55%, transparent) 0%, transparent 60%),
-    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--accent) 30%, transparent) 0%, transparent 65%),
-    #202020;
-  /* keep the colour glow inside the border so the edge stays one even hairline */
-  background-clip: padding-box;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  /*
+    Three-colour lime gradient (the site's own accent), the same on every card:
+      1. a deep lime
+      2. a muted olive mid tone
+      3. near-black, kept under the name so the white text always reads clearly
+    Only where the lime sits changes from card to card (--dir below).
+    Mixed in oklab so the blend stays smooth with no muddy band.
+  */
+  --c1: color-mix(in oklab, var(--lime) 62%, #0b0b0b);
+  --c2: color-mix(in oklab, var(--lime) 20%, #0b0b0b);
+  --c3: #0b0b0b;
+  --dir: to bottom left;
+  background: linear-gradient(var(--dir), var(--c1) 0%, var(--c2) 45%, var(--c3) 100%);
+  background: linear-gradient(in oklab var(--dir), var(--c1) 0%, var(--c2) 45%, var(--c3) 100%);
+  /* no border: the gradient itself is the card */
 }
+
+/* the lime moves around the card from project to project; the name corner stays dark */
+.proj-row:nth-child(4n + 1) .proj-cover { --dir: to bottom left; }   /* lime top-right */
+.proj-row:nth-child(4n + 2) .proj-cover { --dir: to bottom; }        /* lime along the top */
+.proj-row:nth-child(4n + 3) .proj-cover { --dir: to left; }          /* lime down the right side */
+.proj-row:nth-child(4n + 4) .proj-cover { --dir: 160deg; }           /* lime top-left, fading down */
 
 /* browser-style frame holding the screenshot, bleeding off the bottom-right */
 .proj-shot {

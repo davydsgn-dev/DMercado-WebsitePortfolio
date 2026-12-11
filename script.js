@@ -295,6 +295,24 @@ if (stackListEl) {
     .join("");
 }
 
+// ---------- Real resizes only ----------
+// Phones fire "resize" all the time while you scroll, because the address bar
+// slides in and out. Redoing the layout then makes the page stutter, so these
+// handlers only run when the width changes or the height changes a lot
+// (rotating the phone, resizing a desktop window).
+function onRealResize(fn) {
+  let w = window.innerWidth;
+  let h = window.innerHeight;
+  window.addEventListener("resize", () => {
+    const nw = window.innerWidth;
+    const nh = window.innerHeight;
+    if (nw === w && Math.abs(nh - h) < 160) return;
+    w = nw;
+    h = nh;
+    fn();
+  });
+}
+
 // ---------- Project stack: positions ----------
 // The "Projects" label stays pinned at the top (style.css). Every card sticks
 // just below it, each one a little lower than the last, so the cards pile up
@@ -343,7 +361,7 @@ function queueFitProjectStack() {
 
 fitProjectStack();
 window.addEventListener("load", queueFitProjectStack);
-window.addEventListener("resize", queueFitProjectStack);
+onRealResize(queueFitProjectStack);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFitProjectStack);
 
 // ---------- Make entire project card clickable ----------
@@ -400,30 +418,44 @@ if (strategySection) {
   const SOFT = 8;          // how many letters are mid-fade at once (softer edge)
   const FILL_FROM = 0.04;  // fill starts once the text is pinned…
   const FILL_TO = 0.82;    // …and is complete here, leaving a short pause fully lit
-  const EASE = 0.06;       // lower = more delay behind the scroll
+  const EASE = 0.18;       // lower = more delay behind the scroll
 
   let target = 0;
   let current = 0;
   let running = false;
 
+  // where the section sits on the page, measured once (and again on a real
+  // resize) so scrolling never has to ask the browser for layout
+  let secTop = 0;
+  let travel = 1;
+  function measure() {
+    secTop = strategySection.getBoundingClientRect().top + window.scrollY;
+    travel = strategySection.offsetHeight - window.innerHeight;
+  }
+
   function readTarget() {
-    const rect = strategySection.getBoundingClientRect();
-    const travel = strategySection.offsetHeight - window.innerHeight;
-    const p = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 1;
+    const p = travel > 0 ? Math.min(1, Math.max(0, (window.scrollY - secTop) / travel)) : 1;
     target = Math.min(1, Math.max(0, (p - FILL_FROM) / (FILL_TO - FILL_FROM)));
   }
 
+  // only touch the letters whose brightness actually changes (most frames that
+  // is a handful, not every letter in the section)
+  const shown = new Array(chars.length).fill(-1);
   function paint(progress) {
     const lit = progress * (chars.length + SOFT);
     for (let i = 0; i < chars.length; i++) {
       const o = Math.min(1, Math.max(0, (lit - i) / SOFT));
-      chars[i].style.opacity = (0.2 + 0.8 * o).toFixed(3);
+      const v = Math.round((0.2 + 0.8 * o) * 100) / 100;
+      if (v !== shown[i]) {
+        shown[i] = v;
+        chars[i].style.opacity = v;
+      }
     }
   }
 
   function tick() {
     current += (target - current) * EASE;
-    if (Math.abs(target - current) < 0.0005) current = target;
+    if (Math.abs(target - current) < 0.001) current = target;
     paint(current);
     if (current !== target) {
       requestAnimationFrame(tick);
@@ -434,12 +466,33 @@ if (strategySection) {
 
   function onScroll() {
     readTarget();
+    if (target === current) return;   // nothing to change (e.g. far above or below)
     if (reduceMotion) { current = target; paint(current); return; }
     if (!running) { running = true; requestAnimationFrame(tick); }
   }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+  // only follow the scroll while the section is on (or near) the screen; the
+  // rest of the time this costs nothing
+  let near = true;
+  window.addEventListener("scroll", () => { if (near) onScroll(); }, { passive: true });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      near = entry.isIntersecting;
+      onScroll();   // settle on fully lit / unlit when leaving in a hurry
+    }, { rootMargin: "200px 0px" }).observe(strategySection);
+  }
+  onRealResize(() => { measure(); onScroll(); });
+  window.addEventListener("load", () => { measure(); onScroll(); });
+  // the project stack above changes height after it lays itself out; measure
+  // again whenever the page's height changes so the fill stays in step
+  if ("ResizeObserver" in window) {
+    let lastH = 0;
+    new ResizeObserver(() => {
+      const h = document.documentElement.scrollHeight;
+      if (h !== lastH) { lastH = h; measure(); onScroll(); }
+    }).observe(document.body);
+  }
+  measure();
   readTarget();
   current = target;
   paint(current);
@@ -685,15 +738,47 @@ if (catPlay) {
   setState(cats[0], "sit", 1.2);
   setState(cats[1], "sit", 2);
 
+  // the cats only play while they are on screen (and the tab is open), so they
+  // never take time away from scrolling elsewhere on the page
   let lastFrame = performance.now();
+  let frame = 0;
+  let onScreen = true;
   function tick(now) {
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
     cats.forEach((cat) => update(cat, dt));
-    requestAnimationFrame(tick);
+    frame = requestAnimationFrame(tick);
   }
-  requestAnimationFrame(tick);
+  function play() {
+    if (frame || !onScreen || document.hidden) return;
+    lastFrame = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      onScreen ? play() : stop();
+    }).observe(catPlay);
+  }
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()));
+  play();
 }
+
+// ---------- Pause looping animations while off screen ----------
+// The cats' little leg/tail loops, the tech logo slider, the cursor demo and
+// the status dot pulse all loop forever. While they are scrolled out of view
+// they are paused (style.css: .is-offscreen), so the phone only draws what you see.
+(function pauseOffscreen() {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting));
+  });
+  document.querySelectorAll(".cat-play, .tech-carousel, .design-demo, .status-dot").forEach((el) => io.observe(el));
+})();
 
 // ---------- Hero headline: letter-by-letter reveal ----------
 // Wraps each letter of the headline in <span class="char"> (words kept together
@@ -744,6 +829,8 @@ function revealOnScroll(section, items) {
   });
 
   function reveal(el) {
+    if (el._revealed) return;
+    el._revealed = true;
     el.classList.add("is-in");
     setTimeout(() => {
       el.removeAttribute("data-reveal");
@@ -752,34 +839,50 @@ function revealOnScroll(section, items) {
     }, el._revealDone);
   }
 
-  // reveal each element once its top comes 12% up from the bottom of the screen
-  // (measured by position, because a heading hidden by its mask has no visible area)
-  let pending = els.slice();
-  let queued = false;
-  function check() {
-    queued = false;
-    const line = window.innerHeight * 0.88;
-    // at the very bottom of the page, reveal whatever is left (on short phone
-    // screens the last footer line can never scroll up past the line)
-    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-    pending = pending.filter((el) => {
-      if (atBottom || el.getBoundingClientRect().top < line) {
-        reveal(el);
-        return false;
-      }
-      return true;
+  if (!("IntersectionObserver" in window)) { els.forEach(reveal); return; }
+
+  // reveal each element once its top comes 12% up from the bottom of the
+  // screen. The browser watches for this itself, so scrolling stays free.
+  // Cards scrolled sideways out of a carousel never count as "on screen", so
+  // they watch their carousel box instead and reveal together with it.
+  const watchers = new Map();
+  els.forEach((el) => {
+    const box = el.closest(".cert-carousel") || el;
+    if (!watchers.has(box)) watchers.set(box, []);
+    watchers.get(box).push(el);
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      // on screen, or already scrolled past (e.g. after jumping to a section)
+      if (!entry.isIntersecting && entry.boundingClientRect.bottom > 0) return;
+      io.unobserve(entry.target);
+      watchers.get(entry.target).forEach(reveal);
     });
-    if (!pending.length) {
-      window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
-    }
+  }, { rootMargin: "0px 0px -12% 0px" });
+  watchers.forEach((_, box) => io.observe(box));
+
+  // at the very bottom of the page, reveal whatever is left (on short phone
+  // screens the last footer line can never scroll up past that line)
+  const end = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    els.forEach(reveal);
+    end.disconnect();
+  });
+  end.observe(pageEnd());
+}
+
+// a 1px marker at the very end of the page (shared by every reveal group)
+function pageEnd() {
+  let el = document.getElementById("pageEnd");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "pageEnd";
+    el.setAttribute("aria-hidden", "true");
+    el.style.cssText = "height:1px;margin-top:-1px;pointer-events:none;";
+    document.body.appendChild(el);
   }
-  function queue() {
-    if (!queued) { queued = true; requestAnimationFrame(check); }
-  }
-  window.addEventListener("scroll", queue, { passive: true });
-  window.addEventListener("resize", queue);
-  queue();
+  return el;
 }
 
 revealOnScroll(document.getElementById("intro"), [
