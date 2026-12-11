@@ -7,7 +7,12 @@
   <!-- lets the CSS hide the headline until script.js splits it into letters -->
   <script>document.documentElement.classList.add('js');</script>
   <meta name="theme-color" content="#000000">
-  <link rel="stylesheet" href="style.css?v=fast-1">
+  <!-- font: connect to Google early and load it straight from the page
+       (not through an @import inside style.css, which made it wait) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,opsz@100..900,6..144&display=swap">
+  <link rel="stylesheet" href="style.css?v=fast-2">
   <link rel="icon" type="image/svg+xml" href="./Images/Logo/Logo2.svg">
 </head>
 <body>
@@ -49,7 +54,7 @@
 
  <div class="hero__right">
   <div class="photo">
-    <img src="./Images/MyPhoto/DavyMercado.png" alt="Portrait of Davy Mercado" />
+    <img src="./Images/MyPhoto/DavyMercado.webp" alt="Portrait of Davy Mercado" width="616" height="606" fetchpriority="high" />
   </div>
 </div>
 
@@ -122,7 +127,7 @@
     <div class="tech-box"><img src="./Images/Icons/Php.svg"        alt="PHP" /></div>
     <div class="tech-box"><img src="./Images/Icons/React.svg"      alt="React" /></div>
     <div class="tech-box"><img src="./Images/Icons/Stitch.svg"     alt="Stitch" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Thunderbit.svg" alt="Thunderbit" /></div>
+    <div class="tech-box"><img src="./Images/Icons/Thunderbit.webp" alt="Thunderbit" /></div>
 
     <!-- Duplicate set for the seamless loop -->
     <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Canva.svg"      alt="" /></div>
@@ -137,7 +142,7 @@
     <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Php.svg"        alt="" /></div>
     <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/React.svg"      alt="" /></div>
     <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Stitch.svg"     alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Thunderbit.svg" alt="" /></div>
+    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Thunderbit.webp" alt="" /></div>
 
   </div>
 </div>
