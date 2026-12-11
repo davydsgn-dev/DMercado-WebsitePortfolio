@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const trackEl     = document.getElementById("certTrack");
   const prevCertBtn = document.getElementById("prevCert");
   const nextCertBtn = document.getElementById("nextCert");
-  const GAP = 16;
+  const GAP = 8;
 
   function getVisibleCount() {
     const card = trackEl?.querySelector(".certificate-card");
@@ -110,8 +110,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (certIndex > max) certIndex = max;
     if (certIndex < 0) certIndex = 0;
 
-    const cardWidth = card.offsetWidth + GAP;
-    trackEl.style.transform = `translateX(-${certIndex * cardWidth}px)`;
+    // measure the real distance to the target card (cards have fractional
+    // widths, so a rounded width × index drifts and cuts the borders off)
+    const cards = trackEl.querySelectorAll(".certificate-card");
+    const offset = cards[certIndex].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+    trackEl.style.transform = `translateX(-${offset}px)`;
   }
 
   nextCertBtn?.addEventListener("click", () => {

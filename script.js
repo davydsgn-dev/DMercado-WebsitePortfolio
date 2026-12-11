@@ -140,10 +140,27 @@ document.querySelectorAll(".proj-row").forEach((card) => {
   });
 });
 
+// ---------- Project cover ----------
+// Each project gets a 16:10 cover in its own accent colour. If `image` is set,
+// the screenshot sits inside a browser-style frame; if not, the project name is
+// shown large instead. To use your own picture, export it from Figma at
+// 1440x900 into Images/Projects/ and set `image:` on the project below.
+function projectCover(p) {
+  const inner = p.image
+    ? `<div class="proj-shot">
+         <div class="proj-shot__bar"><span></span><span></span><span></span></div>
+         <img src="${p.image}" alt="" loading="lazy" />
+       </div>`
+    : `<div class="proj-cover__name">${p.short || p.name}</div>`;
+  return `<div class="proj-cover${p.image ? "" : " proj-cover--text"}" style="--accent:${p.accent};" aria-hidden="true">${inner}</div>`;
+}
+
 // ---------- Project stack (rendered from this array) ----------
 const projects = [
   {
     name: "GEOPORT MALAYBALAY (Capstone Project)",
+    accent: "#18b4e6",
+    short: "Geoport Malaybalay",
     year: "2023 – 2025",
     category: "MAJOR PROJECT",
     desc: "Geoport Malaybalay is a community-driven mobile application that enables citizens to report highway and infrastructure issues, including vehicular accidents, in real time. By simply taking a picture, the app automatically geotags the reporter's location using AI-powered image processing. It also provides dynamic rerouting suggestions, helping drivers avoid hazards, improving road safety, and enabling faster response from local authorities.",
@@ -153,6 +170,8 @@ const projects = [
   },
   {
     name: "BASE360",
+    accent: "#e5484d",
+    short: "BASE360",
     year: "2026",
     category: "SIDE PROJECTS",
     desc: "A UI/UX design challenge completed as part of the BASE360 application process. The objective was to design a B2C customer communication platform that unifies social comments, direct messages, WhatsApp, SMS, calls, and email into a single intelligent inbox. The project focused on creating a clean, scalable, and user-friendly interface with streamlined workflows, AI-assisted interactions, and a modern design system to improve productivity and enhance the customer support experience.",
@@ -162,6 +181,8 @@ const projects = [
   },
   {
     name: "VIPTUTORS WEBSITE (Redesign)",
+    accent: "#f97316",
+    short: "VIPTutors",
     year: "2026",
     category: "SIDE PROJECTS",
     desc: "A UI/UX redesign concept created as part of the VIPTutors application process. The project focused on improving the website's visual hierarchy, user experience, accessibility, and overall usability while maintaining the brand's identity. The redesign includes a more intuitive layout, refined interface components, and a modern design system to enhance the user journey.",
@@ -172,6 +193,8 @@ const projects = [
   },
   {
     name: "SELLA",
+    accent: "#7c6cf2",
+    short: "SELLA",
     year: "2026",
     category: "SIDE PROJECTS",
     desc: "SELLA is a modern sales management platform built for growing businesses. From tracking real-time revenue to managing your full product catalog, SELLA gives your team everything they need to close deals faster and stay on top of every order without the complexity of traditional systems.",
@@ -181,6 +204,8 @@ const projects = [
   },
   {
     name: "COFFEE CLOCK",
+    accent: "#c08552",
+    short: "Coffee Clock",
     year: "2026",
     category: "SIDE PROJECTS",
     desc: "Coffee Clock is a modern coffee shop reimagined to enhance both aesthetics and user experience. The redesign focuses on creating a warm, inviting environment that balances comfort and functionality, making it ideal for socializing, working, or relaxing. Key elements include a cohesive visual identity, intuitive layout, and attention to detail in furniture, lighting, and branding. This project demonstrates my ability to merge design, atmosphere, and functionality to create a memorable customer experience.",
@@ -190,6 +215,8 @@ const projects = [
   },
   {
     name: "TAKESPOT",
+    accent: "#ec4899",
+    short: "TakeSpot",
     year: "2026",
     category: "SIDE PROJECTS",
     desc: "TakeSpot is a geolocation-based selfie gallery app that turns real-world locations into shared visual stories. Snap a selfie at a spot, drop it on the map, and join a chain of photos left by everyone who's ever stood in that same place. Every location has its own gallery — a Spot Chain that grows over time as more people visit and contribute. Discover spots near you, explore what others have captured there, and leave your mark for the next person to find. It's not just about the photo. It's about the place, the moment, and the people who were there before you.",
@@ -199,6 +226,8 @@ const projects = [
   },
   {
     name: "BUKSU SAVE PARKING",
+    accent: "#facc15",
+    short: "BukSU Save Parking",
     year: "2024",
     category: "SIDE PROJECTS",
     desc: "BukSU Save Parking is a mobile application that allows users to save their parking location and easily navigate back to their parked vehicle using the built-in navigation feature.",
@@ -209,6 +238,8 @@ const projects = [
   },
   {
     name: "SHOP GUARD",
+    accent: "#10b981",
+    short: "Shop Guard",
     year: "2024",
     category: "SIDE PROJECTS",
     desc: "Shopguard is a mobile-friendly application project designed to help users control shopping addiction by tracking spending habits, setting limits, and providing streaks or warnings when users are close to exceeding their set budget, encouraging smarter spending decisions in real time.",
@@ -218,6 +249,8 @@ const projects = [
   },
   {
     name: "MIX AND MATCH FURNITURES",
+    accent: "#e0a458",
+    short: "Mix & Match",
     year: "2021",
     category: "SIDE PROJECTS",
     desc: "Mix & Match Furnitures is a proposed online furniture shopping application that allows users to browse and customize furniture based on their personal style, tailor items to their preferences, and receive smarter recommendations by setting their room size for a better fit and layout.",
@@ -234,6 +267,7 @@ if (stackListEl) {
     .map(
       (project, i) => `
         <article class="proj-row" style="--i:${i};">
+          ${projectCover(project)}
           <div class="proj-row-inner">
             <div class="proj-copy">
               <div class="proj-meta">
@@ -260,6 +294,57 @@ if (stackListEl) {
     )
     .join("");
 }
+
+// ---------- Project stack: positions ----------
+// The "Projects" label stays pinned at the top (style.css). Every card sticks
+// just below it, each one a little lower than the last, so the cards pile up
+// with their step-lines showing. The step between cards shrinks on short
+// screens so even the tallest card still fits fully on screen.
+function fitProjectStack() {
+  const rows = [...document.querySelectorAll(".proj-row")];
+  if (!rows.length) return;
+  const label = document.querySelector(".projects .eyebrow-left");
+  const head = (label ? label.offsetHeight : 64) + 8;
+  const vh = window.innerHeight;
+  // give every card the height of the tallest one, so each card fully covers
+  // the one under it (a taller card underneath would otherwise peek out below)
+  rows.forEach((row) => { row.style.minHeight = ""; });
+  const tallest = Math.max(...rows.map((r) => r.offsetHeight));
+  rows.forEach((row) => { row.style.minHeight = `${tallest}px`; });
+  const room = vh - tallest - 16 - head;
+  // gap between the stacked lines: half of what fits, so the pile stays tight
+  const step = Math.max(4, Math.min(32, room / Math.max(1, rows.length - 1)) / 2);
+
+  const tops = rows.map((row, i) =>
+    Math.min(head + i * step, vh - row.offsetHeight - 16)
+  );
+  // never let a card stick higher than the one after it (keeps the pile tidy)
+  for (let i = tops.length - 2; i >= 0; i--) tops[i] = Math.min(tops[i], tops[i + 1]);
+  rows.forEach((row, i) => { row.style.top = `${Math.round(tops[i])}px`; });
+  // when the folder scrolls away, the end of the list pushes the cards up;
+  // a bottom margin equal to each card's distance from the last card's spot
+  // makes them all get pushed at the same moment, so the pile leaves as one
+  // instead of the lines squashing together
+  const lastTop = Math.round(tops[tops.length - 1]);
+  // ...and the next card pulls itself back up by the same amount, so the
+  // margins cancel out and add no gap between projects while scrolling
+  rows.forEach((row, i) => {
+    const m = lastTop - Math.round(tops[i]);
+    row.style.marginBottom = `${m}px`;
+    if (rows[i + 1]) rows[i + 1].style.marginTop = `${-m}px`;
+  });
+}
+
+let fitStackFrame = 0;
+function queueFitProjectStack() {
+  cancelAnimationFrame(fitStackFrame);
+  fitStackFrame = requestAnimationFrame(fitProjectStack);
+}
+
+fitProjectStack();
+window.addEventListener("load", queueFitProjectStack);
+window.addEventListener("resize", queueFitProjectStack);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFitProjectStack);
 
 // ---------- Make entire project card clickable ----------
 // Must run AFTER cards are rendered above.
@@ -292,36 +377,72 @@ document.querySelectorAll(".proj-row").forEach((card) => {
   });
 });
 
-// ---------- Strategy — scroll-driven text reveal ----------
+// ---------- Strategy — scroll-driven letter fill ----------
+// The section is tall (see .strategy in style.css) and its text stays pinned
+// on screen while you scroll through it. Scrolling fills the letters from grey
+// to white one by one. The fill trails slightly behind the scroll (easing),
+// which gives it a slow, dramatic feel.
 const strategySection = document.getElementById("strategy");
 
 if (strategySection) {
-  const paragraphs = strategySection.querySelectorAll(".strategy-text");
-  const allWords = [];
+  const chars = [];
 
-  paragraphs.forEach((p) => {
+  strategySection.querySelectorAll(".strategy-text").forEach((p) => {
     const words = p.textContent.trim().split(/\s+/);
+    p.setAttribute("aria-label", words.join(" "));
     p.innerHTML = words
-      .map((w) => `<span class="word">${w}</span>`)
+      .map((w) => `<span class="word" aria-hidden="true">${[...w].map((c) => `<span class="char">${c}</span>`).join("")}</span>`)
       .join(" ");
-    p.querySelectorAll(".word").forEach((span) => allWords.push(span));
+    p.querySelectorAll(".char").forEach((c) => chars.push(c));
   });
 
-  function updateStrategyReveal() {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SOFT = 8;          // how many letters are mid-fade at once (softer edge)
+  const FILL_FROM = 0.04;  // fill starts once the text is pinned…
+  const FILL_TO = 0.82;    // …and is complete here, leaving a short pause fully lit
+  const EASE = 0.06;       // lower = more delay behind the scroll
+
+  let target = 0;
+  let current = 0;
+  let running = false;
+
+  function readTarget() {
     const rect = strategySection.getBoundingClientRect();
-    const vh = window.innerHeight;
-
-    const start = vh * 0.85;
-    const end = vh * 0.25;
-    const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-
-    const lit = Math.floor(progress * allWords.length);
-    allWords.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
+    const travel = strategySection.offsetHeight - window.innerHeight;
+    const p = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 1;
+    target = Math.min(1, Math.max(0, (p - FILL_FROM) / (FILL_TO - FILL_FROM)));
   }
 
-  window.addEventListener("scroll", updateStrategyReveal, { passive: true });
-  window.addEventListener("resize", updateStrategyReveal);
-  updateStrategyReveal();
+  function paint(progress) {
+    const lit = progress * (chars.length + SOFT);
+    for (let i = 0; i < chars.length; i++) {
+      const o = Math.min(1, Math.max(0, (lit - i) / SOFT));
+      chars[i].style.opacity = (0.2 + 0.8 * o).toFixed(3);
+    }
+  }
+
+  function tick() {
+    current += (target - current) * EASE;
+    if (Math.abs(target - current) < 0.0005) current = target;
+    paint(current);
+    if (current !== target) {
+      requestAnimationFrame(tick);
+    } else {
+      running = false;
+    }
+  }
+
+  function onScroll() {
+    readTarget();
+    if (reduceMotion) { current = target; paint(current); return; }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  readTarget();
+  current = target;
+  paint(current);
 }
 document.querySelector('.btn[href="#intro"]').addEventListener('click', function (e) {
   e.preventDefault();
@@ -573,3 +694,133 @@ if (catPlay) {
   }
   requestAnimationFrame(tick);
 }
+
+// ---------- Hero headline: letter-by-letter reveal ----------
+// Wraps each letter of the headline in <span class="char"> (words kept together
+// so lines never break mid-word). style.css fades the letters in one by one.
+(function splitHeroHeading() {
+  const h = document.querySelector(".hero__heading");
+  if (!h) return;
+  h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+  let i = 0;
+  const parts = [];
+  h.childNodes.forEach((node) => {
+    if (node.nodeName === "BR") { parts.push("<br>"); return; }
+    if (node.nodeType !== Node.TEXT_NODE) return;
+    const words = node.textContent.trim().split(/\s+/).filter(Boolean);
+    words.forEach((word, w) => {
+      const chars = [...word]
+        .map((c) => `<span class="char" style="--i:${i++}">${c}</span>`)
+        .join("");
+      parts.push(`<span class="word" aria-hidden="true">${chars}</span>`);
+      if (w < words.length - 1) parts.push(" ");
+    });
+  });
+  h.innerHTML = parts.join("");
+  h.classList.add("is-split");
+})();
+
+// ---------- Reveal on scroll (intro row + certifications) ----------
+// As a section scrolls into view, headings slide up from behind an invisible
+// edge ("mask") and the rest fades up ("up"), one after another. No blur.
+// Once an element has finished revealing, its reveal styles are removed so
+// its own hover transitions work exactly as before.
+// Styles: "Scroll reveal" in style.css.
+function revealOnScroll(section, items) {
+  if (!section) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  const els = [];
+  // items: [selector, style, delay in seconds, extra delay per match]
+  items.forEach(([sel, style, delay, step = 0]) => {
+    section.querySelectorAll(sel).forEach((el, n) => {
+      const d = delay + Math.min(n, 5) * step;
+      el.dataset.reveal = style;
+      el.style.setProperty("--rd", `${d}s`);
+      el._revealDone = (d + 1.2) * 1000;
+      els.push(el);
+    });
+  });
+
+  function reveal(el) {
+    el.classList.add("is-in");
+    setTimeout(() => {
+      el.removeAttribute("data-reveal");
+      el.classList.remove("is-in");
+      el.style.removeProperty("--rd");
+    }, el._revealDone);
+  }
+
+  // reveal each element once its top comes 12% up from the bottom of the screen
+  // (measured by position, because a heading hidden by its mask has no visible area)
+  let pending = els.slice();
+  let queued = false;
+  function check() {
+    queued = false;
+    const line = window.innerHeight * 0.88;
+    pending = pending.filter((el) => {
+      if (el.getBoundingClientRect().top < line) {
+        reveal(el);
+        return false;
+      }
+      return true;
+    });
+    if (!pending.length) {
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    }
+  }
+  function queue() {
+    if (!queued) { queued = true; requestAnimationFrame(check); }
+  }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  queue();
+}
+
+revealOnScroll(document.getElementById("intro"), [
+  [".intro-col__heading", "mask", 0],
+  [".intro-col__text", "up", 0.12],
+  [".intro-col .btn", "up", 0.22],
+  [".cat-play", "up", 0.4],
+  ['.experience-col [data-field="role"]', "mask", 0.15],
+  ['.experience-col [data-field="desc"]', "up", 0.27],
+  ['.experience-col [data-field="meta"]', "up", 0.37],
+  [".experience-col__controls", "up", 0.47],
+  [".dev-col__heading", "mask", 0.3],
+  [".dev-col__text", "up", 0.42],
+  [".tech-carousel", "up", 0.52],
+  [".design-demo", "up", 0.52],
+]);
+
+// the certificate cards are built by modalcertificate.js once the page is ready
+function revealCertifications() {
+  revealOnScroll(document.getElementById("certifications"), [
+    [".section-label", "mask", 0],
+    [".certificate-card", "up", 0.12, 0.1],
+    [".cert-controls", "up", 0.5],
+  ]);
+}
+// footer: each line slides up in turn, then the email fades up
+revealOnScroll(document.querySelector(".site-footer"), [
+  [".footer-line", "mask", 0, 0.15],
+  [".footer-email", "up", 0.4],
+]);
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => setTimeout(revealCertifications, 0));
+} else {
+  revealCertifications();
+}
+
+// ---------- Back to top ----------
+(function backToTop() {
+  const btn = document.getElementById("toTop");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    btn.blur();
+  });
+})();
