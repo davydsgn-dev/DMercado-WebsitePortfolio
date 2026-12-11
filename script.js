@@ -108,38 +108,6 @@ if (slideEl) {
   startAutoplay();
 }
 
-// ---------- Make entire project card clickable ----------
-// Each card links to its FIRST button's href.
-// If a card has multiple buttons, the others remain clickable individually.
-document.querySelectorAll(".proj-row").forEach((card) => {
-  const firstBtn = card.querySelector(".proj-btn");
-  if (!firstBtn) return;
-
-  // Show pointer + make it keyboard-accessible
-  card.style.cursor = "pointer";
-  card.setAttribute("tabindex", "0");
-  card.setAttribute("role", "link");
-  card.setAttribute("aria-label", `Open ${card.querySelector(".proj-title")?.textContent || "project"}`);
-
-  const go = () => {
-    window.open(firstBtn.href, "_blank", "noopener,noreferrer");
-  };
-
-  // Click anywhere on the card except on a link/button directly
-  card.addEventListener("click", (e) => {
-    if (e.target.closest("a, button")) return;   // let real links handle their own click
-    go();
-  });
-
-  // Keyboard: Enter or Space triggers the card
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      go();
-    }
-  });
-});
-
 // ---------- Project cover ----------
 // Each project gets a 16:10 cover in its own accent colour. If `image` is set,
 // the screenshot sits inside a browser-style frame; if not, the project name is
@@ -366,32 +334,17 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFitPr
 
 // ---------- Make entire project card clickable ----------
 // Must run AFTER cards are rendered above.
+// A mouse click anywhere on a card opens its first button's link. The card
+// itself stays a plain <article> (not a "link"), because it already holds real
+// buttons: keyboard and screen-reader users simply use those buttons.
 document.querySelectorAll(".proj-row").forEach((card) => {
   const firstBtn = card.querySelector(".proj-btn");
   if (!firstBtn) return;
 
   card.style.cursor = "pointer";
-  card.setAttribute("tabindex", "0");
-  card.setAttribute("role", "link");
-  card.setAttribute(
-    "aria-label",
-    `Open ${card.querySelector(".proj-title")?.textContent || "project"}`
-  );
-
-  const go = () => {
-    window.open(firstBtn.href, "_blank", "noopener,noreferrer");
-  };
-
   card.addEventListener("click", (e) => {
-    if (e.target.closest("a, button")) return;
-    go();
-  });
-
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      go();
-    }
+    if (e.target.closest("a, button")) return;   // real buttons handle their own click
+    window.open(firstBtn.href, "_blank", "noopener,noreferrer");
   });
 });
 
@@ -407,10 +360,15 @@ if (strategySection) {
 
   strategySection.querySelectorAll(".strategy-text").forEach((p) => {
     const words = p.textContent.trim().split(/\s+/);
-    p.setAttribute("aria-label", words.join(" "));
+    // screen readers read the hidden plain copy; the letter-by-letter spans are
+    // for the eyes only (a <p> may not carry an aria-label)
+    const plain = document.createElement("span");
+    plain.className = "sr-only";
+    plain.textContent = words.join(" ");
     p.innerHTML = words
       .map((w) => `<span class="word" aria-hidden="true">${[...w].map((c) => `<span class="char">${c}</span>`).join("")}</span>`)
       .join(" ");
+    p.prepend(plain);
     p.querySelectorAll(".char").forEach((c) => chars.push(c));
   });
 
