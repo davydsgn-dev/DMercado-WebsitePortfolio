@@ -122,15 +122,6 @@ html, body {
   margin-bottom: 28px;
 }
 
-.status-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lime);
-  display: inline-block;
-  animation: statusPulse 1.6s ease-in-out infinite;
-}
 
 /* the ring that grows out of the dot: done with scale + opacity (cheap for the
    phone to draw) instead of an animated box-shadow, which repaints every frame */
