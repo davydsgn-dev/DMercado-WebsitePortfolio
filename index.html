@@ -17,47 +17,48 @@
 </head>
 <body>
 
- <section class="hero">
+  <section class="hero">
 
-  <div class="hero__left">
+    <div class="hero__left">
 
-    <a href="#top" class="logo" aria-label="Davy Mercado — home">
-      <img src="./Images/Logo/logo.svg" alt="Davy Mercado logo" />
-    </a>
+      <a href="#top" class="logo" aria-label="Davy Mercado — home">
+        <img src="./Images/Logo/logo.svg" alt="Davy Mercado logo" />
+      </a>
 
-    <div class="hero__content">
-      <span class="status-badge">
-        Open for new Projects
-      </span>
+      <div class="hero__content">
+        <span class="status-badge">
+          Open for new Projects
+        </span>
 
-      <h1 class="hero__heading">
-        Crafting Digital<br>
-        Experience that matter !
-      </h1>
+        <h1 class="hero__heading">
+          Crafting Digital<br>
+          Experience that matter !
+        </h1>
 
-      <p class="hero__text">
-        UI/UX Designer with 5 years experience in building scalable designs
-        and intuitive user interfaces. Passionate about clean and impactful design.
-      </p>
+        <p class="hero__text">
+          UI/UX Designer with 5 years experience in building scalable designs
+          and intuitive user interfaces. Passionate about clean and impactful design.
+        </p>
+      </div>
+
+      <!-- the button is its own item so it sits exactly halfway between the text and the links below -->
+      <a href="#intro" class="btn hero__cta">Find Out More</a>
+
+      <div class="hero__footer">
+        <p>Find me at <a href="https://www.linkedin.com/in/davy-mercado-73a80636a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+        <p>Download my <a href="./files/CVMercado.pdf" download="Davy-Mercado-CV.pdf">resume</a> (PDF 185KB)</p>
+      </div>
+
     </div>
 
-    <!-- the button is its own item so it sits exactly halfway between the text and the links below -->
-    <a href="#intro" class="btn hero__cta">Find Out More</a>
+    <div class="hero__right">
+      <div class="photo">
+        <img src="./Images/MyPhoto/DavyMercado.webp" alt="Portrait of Davy Mercado" width="616" height="606" fetchpriority="high" />
+      </div>
+    </div>
 
-    <div class="hero__footer">
-  <p>Find me at <a href="https://www.linkedin.com/in/davy-mercado-73a80636a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-  <p>Download my <a href="./files/CVMercado.pdf" download="Davy-Mercado-CV.pdf">resume</a> (PDF 185KB)</p>
-</div>
+  </section>
 
-  </div>
-
- <div class="hero__right">
-  <div class="photo">
-    <img src="./Images/MyPhoto/DavyMercado.webp" alt="Portrait of Davy Mercado" width="616" height="606" fetchpriority="high" />
-  </div>
-</div>
-
-</section>
   <section class="intro-row" id="intro">
 
     <!-- Column 1: static intro / CTA -->
@@ -94,8 +95,16 @@
         <div class="experience-dots" id="experienceDots"></div>
 
         <div class="experience-arrows">
-          <button class="arrow-btn" id="prevExperience" aria-label="Previous experience"><svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.5 3l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="arrow-btn" id="nextExperience" aria-label="Next experience"><svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="arrow-btn" id="prevExperience" aria-label="Previous experience">
+            <svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10.5 3l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="arrow-btn" id="nextExperience" aria-label="Next experience">
+            <svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M5.5 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -111,130 +120,151 @@
         </p>
 
         <div class="tech-carousel">
-  <div class="tech-carousel__track">
+          <div class="tech-carousel__track">
 
-    <!-- First set — 14 unique tools -->
-    <div class="tech-box"><img src="./Images/Icons/Canva.svg"      alt="Canva" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Css.svg"        alt="CSS" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Expo.svg"       alt="Expo" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Figma.svg"      alt="Figma" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Git.svg"        alt="Git" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Github.svg"     alt="GitHub" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Html.svg"       alt="HTML" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Javascript.svg" alt="JavaScript" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Mysql.svg"      alt="MySQL" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Php.svg"        alt="PHP" /></div>
-    <div class="tech-box"><img src="./Images/Icons/React.svg"      alt="React" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Stitch.svg"     alt="Stitch" /></div>
-    <div class="tech-box"><img src="./Images/Icons/Thunderbit.webp" alt="Thunderbit" /></div>
+            <!-- First set — 14 unique tools -->
+            <div class="tech-box"><img src="./Images/Icons/Canva.svg"      alt="Canva" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Css.svg"        alt="CSS" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Expo.svg"       alt="Expo" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Figma.svg"      alt="Figma" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Git.svg"        alt="Git" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Github.svg"     alt="GitHub" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Html.svg"       alt="HTML" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Javascript.svg" alt="JavaScript" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Mysql.svg"      alt="MySQL" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Php.svg"        alt="PHP" /></div>
+            <div class="tech-box"><img src="./Images/Icons/React.svg"      alt="React" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Stitch.svg"     alt="Stitch" /></div>
+            <div class="tech-box"><img src="./Images/Icons/Thunderbit.webp" alt="Thunderbit" /></div>
 
-    <!-- Duplicate set for the seamless loop -->
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Canva.svg"      alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Css.svg"        alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Expo.svg"       alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Figma.svg"      alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Git.svg"        alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Github.svg"     alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Html.svg"       alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Javascript.svg" alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Mysql.svg"      alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Php.svg"        alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/React.svg"      alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Stitch.svg"     alt="" /></div>
-    <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Thunderbit.webp" alt="" /></div>
+            <!-- Duplicate set for the seamless loop -->
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Canva.svg"      alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Css.svg"        alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Expo.svg"       alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Figma.svg"      alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Git.svg"        alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Github.svg"     alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Html.svg"       alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Javascript.svg" alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Mysql.svg"      alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Php.svg"        alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/React.svg"      alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Stitch.svg"     alt="" /></div>
+            <div class="tech-box" aria-hidden="true"><img src="./Images/Icons/Thunderbit.webp" alt="" /></div>
 
-  </div>
-</div>
+          </div>
+        </div>
 
-      <div class="dev-col__block">
-  <h2 class="dev-col__heading">Web Design</h2>
-  <p class="dev-col__text">
-    I turn ideas into polished, pixel-perfect web experiences with Figma.
-  </p>
+        <div class="dev-col__block">
+          <h2 class="dev-col__heading">Web Design</h2>
+          <p class="dev-col__text">
+            I turn ideas into polished, pixel-perfect web experiences with Figma.
+          </p>
 
-  <div class="design-demo">
-    <div class="design-demo__logo-box">
-      <img src="./Images/Logo/logo.svg" alt="Davy Mercado logo" class="design-demo__logo" loading="lazy" decoding="async" />
-      <span class="handle handle--tl"></span>
-      <span class="handle handle--tr"></span>
-      <span class="handle handle--bl"></span>
-      <span class="handle handle--br"></span>
-    </div>
+          <div class="design-demo">
+            <div class="design-demo__logo-box">
+              <img src="./Images/Logo/logo.svg" alt="Davy Mercado logo" class="design-demo__logo" loading="lazy" decoding="async" />
+              <span class="handle handle--tl"></span>
+              <span class="handle handle--tr"></span>
+              <span class="handle handle--bl"></span>
+              <span class="handle handle--br"></span>
+            </div>
 
-    <div class="design-demo__cursor">
-      <svg class="cursor-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M2 1 L2 16 L6 12.5 L8.5 18 L10.5 17 L8 11.5 L14 11.5 Z" fill="white"/>
-      </svg>
-      <span class="cursor-tag">Davy Mercado</span>
-    </div>
-  </div>
-</div>
+            <div class="design-demo__cursor">
+              <svg class="cursor-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 1 L2 16 L6 12.5 L8.5 18 L10.5 17 L8 11.5 L14 11.5 Z" fill="white"/>
+              </svg>
+              <span class="cursor-tag">Davy Mercado</span>
+            </div>
+          </div>
+        </div>
   </section>
 
   <!-- ============ PROJECTS — stacking scroll ============ -->
-<section class="projects" id="projects">
-  <p class="eyebrow eyebrow-left">Projects</p>
+  <section class="projects" id="projects">
+    <p class="eyebrow eyebrow-left">Projects</p>
 
-  <!-- Rows are rendered from the `projects` array in script.js -->
-  <div class="stack-list" id="stackList"></div>
-</section>
+    <!-- Rows are rendered from the `projects` array in script.js -->
+    <div class="stack-list" id="stackList"></div>
+  </section>
 
- <!-- ============ STRATEGY ============ -->
-<section class="strategy" id="strategy">
- <div class="strategy-pin">
-  <p class="strategy-label">Strategy</p>
-  <p class="strategy-text">
-    I am a designer who is deeply focused on creating clean, intuitive, and user
-    centered visuals, with a strong emphasis on blending creativity and functionality
-    to produce meaningful digital experiences.
-  </p>
-  <p class="strategy-text">
-    I take the time to understand the purpose behind each project, the needs of the
-    users, and the goals of the client, allowing me to design solutions that are not
-    only visually appealing but also practical, accessible, and easy to use.
-  </p>
- </div>
-</section>
+  <!-- ============ GRAPHIC DESIGN ============ -->
+  <section class="graphics" id="graphics">
+    <p class="section-label">Graphic Design</p>
+    <div class="graphics-grid" id="graphicsGrid"></div>
+  </section>
 
-<!-- ============ CERTIFICATIONS ============ -->
-<section class="certifications" id="certifications">
-  <p class="section-label">Certifications</p>
+  <!-- ============ STRATEGY ============ -->
+  <section class="strategy" id="strategy">
+    <div class="strategy-pin">
+      <p class="strategy-label">Strategy</p>
+      <p class="strategy-text">
+        I am a designer who is deeply focused on creating clean, intuitive, and user
+        centered visuals, with a strong emphasis on blending creativity and functionality
+        to produce meaningful digital experiences.
+      </p>
+      <p class="strategy-text">
+        I take the time to understand the purpose behind each project, the needs of the
+        users, and the goals of the client, allowing me to design solutions that are not
+        only visually appealing but also practical, accessible, and easy to use.
+      </p>
+    </div>
+  </section>
 
-  <div class="cert-carousel">
-    <div class="cert-track" id="certTrack"></div>
-  </div>
+  <!-- ============ CERTIFICATIONS ============ -->
+  <section class="certifications" id="certifications">
+    <p class="section-label">Certifications</p>
 
-  <div class="cert-controls">
-    <button class="arrow-btn" id="prevCert" aria-label="Previous certificate"><svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.5 3l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="arrow-btn" id="nextCert" aria-label="Next certificate"><svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-</section>
+    <div class="cert-carousel">
+      <div class="cert-track" id="certTrack"></div>
+    </div>
 
-<!-- ============ CERTIFICATE MODAL ============ -->
-<div class="certificate-modal" id="certificateModal">
-  <button class="certificate-modal__close" id="closeModal" aria-label="Close">
+    <div class="cert-controls">
+      <button class="arrow-btn" id="prevCert" aria-label="Previous certificate">
+        <svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10.5 3l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="arrow-btn" id="nextCert" aria-label="Next certificate">
+        <svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5.5 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATE MODAL ============ -->
+  <div class="certificate-modal" id="certificateModal">
+    <button class="certificate-modal__close" id="closeModal" aria-label="Close">
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
         <path d="M2 2L16 16M16 2L2 16"
               stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
     </button>
-  <div class="certificate-modal__panel">
-    <img class="certificate-modal__image" id="modalImage" alt="Certificate" />
+    <div class="certificate-modal__panel">
+      <img class="certificate-modal__image" id="modalImage" alt="Certificate" />
+    </div>
   </div>
-</div>
 
-<!-- ============ FOOTER ============ -->
-<footer class="site-footer">
-  <p class="footer-text">
-    <span class="footer-line">It's time to build your next web project.</span><br>
-    <span class="footer-line">Let's work together and deliver success.</span>
-  </p>
-  <a href="mailto:hellodavymercado@gmail.com" class="footer-email">
-    hellodavymercado@gmail.com
-  </a>
-  <button class="arrow-btn to-top" id="toTop" aria-label="Back to top" title="Back to top"><svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 10.5L8 5.5l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-</footer>
-<script src="modalcertificate.js?v=cert-2"></script>
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p class="footer-text">
+      <span class="footer-line">It's time to build your next web project.</span><br>
+      <span class="footer-line">Let's work together and deliver success.</span>
+    </p>
+    <a href="mailto:hellodavymercado@gmail.com" class="footer-email">
+      hellodavymercado@gmail.com
+    </a>
+    <button class="arrow-btn to-top" id="toTop" aria-label="Back to top" title="Back to top">
+      <svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 10.5L8 5.5l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </footer>
+
+  <script src="modalcertificate.js?v=cert-2"></script>
+  <script src="script.js?v=a11y-1"></script>
+  <script src="graphics.js"></script>
   <script src="script.js?v=a11y-1"></script>
 </body>
 </html>

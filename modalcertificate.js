@@ -29,21 +29,21 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("[cert] closeBtn:",  closeBtn);
 
   // Render tiles
-  if (grid) {
-    grid.innerHTML = certifications
+      grid.innerHTML = certifications
       .map(
         (c) => `
           <button class="certificate-card" data-certificate="${c.slug}">
-            <span class="certificate-card__label">${c.title}</span>
-            <span class="certificate-card__view">View certificate</span>
+            <span class="certificate-card__thumb">
+              <img src="./Images/Certifications/${c.slug}.png" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="certificate-card__info">
+              <span class="certificate-card__label">${c.title}</span>
+              <span class="certificate-card__view">View certificate</span>
+            </span>
           </button>
         `
       )
       .join("");
-    console.log("[cert] rendered", certifications.length, "tiles");
-  } else {
-    console.error("[cert] #certTrack NOT FOUND in HTML");
-  }
 
   // ---------- Modal ----------
   function openModal(slug) {
