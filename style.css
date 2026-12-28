@@ -1,7 +1,6 @@
-
 :root {
   --bg-dark: #000000;   /* pure black background */
-  --lime: #b4e336;
+  --lime: #38B75A;
   --white: #ffffff;
   --muted: #a9a9a9;
   --font: 'Google Sans Flex', 'Google Sans', Roboto, Arial, sans-serif;
@@ -886,7 +885,7 @@ html.js .hero__heading:not(.is-split) {
   left: 0;
   width: 100%;
   height: 24px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 24' preserveAspectRatio='none'%3E%3Cpath d='M 0 6 L 400 6 L 420 18 L 1000 18' stroke='rgb(42,53,10)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 24' preserveAspectRatio='none'%3E%3Cpath d='M 0 6 L 400 6 L 420 18 L 1000 18' stroke='rgb(11,54,22)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   pointer-events: none;
@@ -897,7 +896,7 @@ html.js .hero__heading:not(.is-split) {
 /* Folder sides: full left and right lines down from the tab line (the right
    one starts lower, where the tab steps down). No bottom line. */
 .proj-row {
-  --edge: rgb(42, 53, 10);   /* solid, so corners where lines meet don't look brighter; same as the certificate borders */
+  --edge: rgb(11, 54, 22);   /* solid, so corners where lines meet don't look brighter; same as the certificate borders */
   --edge-w: 1.5px;                    /* same thickness too */
   --edge-left-top: 6px;
   --edge-right-top: 18px;
@@ -1169,7 +1168,7 @@ html.js .hero__heading:not(.is-split) {
   /* Mobile Step-Down Line Effect */
   .proj-row::before {
     height: 16px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 16' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 L 400 4 L 420 12 L 1000 12' stroke='rgb(42,53,10)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 16' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 L 400 4 L 420 12 L 1000 12' stroke='rgb(11,54,22)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
   }
 
   .proj-buttons {
@@ -1304,7 +1303,7 @@ html.js .hero__heading:not(.is-split) {
   flex: 0 0 calc((100% - 16px) / 3);
   position: relative;
   background: #000;
-  border: 1.5px solid rgb(42, 53, 10);
+  border: 1.5px solid rgb(11, 54, 22);
   padding: 0;
   border-radius: 0;
   display: flex;
@@ -1618,7 +1617,7 @@ html.js [data-reveal].is-in {
   width: 100%;
   aspect-ratio: 1 / 1;                     /* 1080 x 1080 square */
   padding: 0;
-  border: 1.5px solid rgb(42, 53, 10);     /* same dark-lime border as certificates */
+  border: 1.5px solid rgb(11, 54, 22);     /* same dark-lime border as certificates */
   border-radius: 0;
   background: #0b0b0b;
   overflow: hidden;
